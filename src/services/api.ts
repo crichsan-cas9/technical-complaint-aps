@@ -24,4 +24,16 @@ export const api = {
   dashboard: () => jsonp<ApiResult<DashboardData>>({ action: 'dashboard' }),
   complaints: () => jsonp<ApiResult<Complaint[]>>({ action: 'list', entity: 'complaints' }),
   categories: () => jsonp<ApiResult<any[]>>({ action: 'list', entity: 'categories' }),
+  customers: () => jsonp<ApiResult<any[]>>({ action: 'list', entity: 'customers' }),
+  instruments: () => jsonp<ApiResult<any[]>>({ action: 'list', entity: 'instruments' }),
+  serialNumbers: () => jsonp<ApiResult<any[]>>({ action: 'list', entity: 'serial_numbers' }),
+  createComplaint: (data: Partial<Complaint>) => jsonp<ApiResult<Complaint>>({
+    payload: JSON.stringify({ action: 'create', entity: 'complaints', data: { ...data, performedBy: 'Shared User' } }),
+  }),
+  updateComplaint: (id: string, data: Partial<Complaint>) => jsonp<ApiResult<Complaint>>({
+    payload: JSON.stringify({ action: 'update', entity: 'complaints', id, data: { ...data, performedBy: 'Shared User' } }),
+  }),
+  deleteComplaint: (id: string) => jsonp<ApiResult<null>>({
+    payload: JSON.stringify({ action: 'delete', entity: 'complaints', id, performedBy: 'Shared User' }),
+  }),
 };

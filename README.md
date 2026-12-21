@@ -1,34 +1,17 @@
-# TCMS Frontend — Milestone 2
+# TCMS Milestone 3 — Modular Complaint CRUD
 
-React + TypeScript + Vite frontend for the Technical Complaint Management System.
+## What changed
+- Complaint creation, editing, detail view, soft-delete, filters, CSV export and dashboard remain available.
+- Frontend is now modular: `src/pages/ComplaintWorkspace.tsx`, `src/components/ui.tsx`, `src/services/api.ts`, `src/styles/`.
+- `src/App.tsx` is a small application entry component.
+- `src/config.ts` remains the single place for the Apps Script Web App URL.
 
-## Included in this milestone
-- Responsive application shell and sidebar navigation.
-- Dashboard KPI cards.
-- Complaint category distribution chart.
-- Top customer institution chart.
-- Recent complaint table.
-- Complaint list with search, status/category/date filters, CSV export, and read-only detail drawer.
-- Centralized Apps Script endpoint in `src/config.ts`.
-
-Master data pages and complaint create/edit/delete workflows are intentionally scheduled for Milestones 3–4.
-
-## Connect to your existing Apps Script
-1. Open `src/config.ts`.
-2. Replace `PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE` with the deployed Web App URL ending in `/exec`.
-3. Keep the URL in this single file; do not paste it in multiple components.
+## Setup
+1. Copy the project into your existing GitHub repository.
+2. Preserve your active Apps Script URL in `src/config.ts`.
+3. Deploy the matching `backend/Code.gs` as a new Apps Script version if you have not already done so.
 4. Run `npm install` then `npm run build`.
-5. Push the folder to GitHub and import the repository into Vercel. Framework preset: Vite; build command: `npm run build`; output directory: `dist`.
+5. Push to GitHub and deploy through Vercel.
 
-## API compatibility
-This milestone reads from the Milestone 1 endpoints:
-- `?action=ping&callback=...`
-- `?action=dashboard&callback=...`
-- `?action=list&entity=complaints&callback=...`
-
-Reads use JSONP because Apps Script ContentService does not provide configurable CORS headers. The frontend does not yet write data; create/update/delete transport and workflows will be implemented and tested in the next milestones.
-
-## Notes
-- No demo complaint data is inserted. Empty database states are displayed until real records exist.
-- Simple access is retained; there is no individual login in this milestone.
-- The sidebar shows future modules as `SOON`; they will be enabled in later milestones.
+## Important
+This version does not enable Master Data CRUD; that is Milestone 4. Complaint form is available through **Add Complaint** and **New Complaint**. The shared-access mode does not authenticate individual operators.
